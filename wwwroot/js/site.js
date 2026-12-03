@@ -1,4 +1,13 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+// Dark / light switch (remembered between pages)
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  function sync() { toggle.setAttribute("aria-checked", root.getAttribute("data-theme") === "dark"); }
+  sync();
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) { }
+    sync();
+  });
+})();
