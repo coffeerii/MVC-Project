@@ -18,6 +18,12 @@ public class HomeController : Controller
         return View();
     }
 
+    [HttpGet("about-tori")]
+    public IActionResult Tori()
+    {
+        return View();
+    }
+
     public IActionResult Privacy()
     {
         return View();

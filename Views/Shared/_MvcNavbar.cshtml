@@ -1,0 +1,160 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var isHome = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
+              && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+    var isTori = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
+              && string.Equals(currentAction, "Tori", StringComparison.OrdinalIgnoreCase);
+    var isGeane = string.Equals(currentController, "About", StringComparison.OrdinalIgnoreCase)
+               || string.Equals(currentController, "Contact", StringComparison.OrdinalIgnoreCase);
+}
+<style>
+    .mvc-header {
+        position: relative;
+        z-index: 1000;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+    .mvc-header *,
+    .mvc-header *::before,
+    .mvc-header *::after {
+        box-sizing: border-box;
+    }
+    .mvc-navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 16px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #dee2e6;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+        min-height: 57px;
+    }
+    .mvc-navbar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 12px;
+    }
+    .mvc-navbar-brand {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        margin-right: 16px;
+        font-size: 20px;
+        font-weight: 400;
+        color: rgba(0, 0, 0, 0.9);
+        text-decoration: none;
+        white-space: nowrap;
+        font-family: inherit;
+        text-transform: none;
+    }
+    .mvc-navbar-brand:hover,
+    .mvc-navbar-brand:focus {
+        color: rgba(0, 0, 0, 0.9);
+        text-decoration: none;
+    }
+    .mvc-navbar-toggler {
+        display: none;
+        padding: 4px 12px;
+        font-size: 20px;
+        line-height: 1;
+        background-color: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .mvc-navbar-toggler-icon {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        vertical-align: middle;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100%;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .mvc-navbar-collapse {
+        display: flex;
+        flex-basis: auto;
+        flex-grow: 1;
+        align-items: center;
+    }
+    .mvc-navbar-nav {
+        display: flex;
+        flex-direction: row;
+        padding-left: 0;
+        margin: 0;
+        list-style: none;
+    }
+    .mvc-nav-item {
+        margin: 0;
+        padding: 0;
+    }
+    .mvc-nav-link {
+        display: block;
+        padding: 8px;
+        font-size: 16px;
+        font-weight: 400;
+        color: #212529;
+        text-decoration: none;
+        font-family: inherit;
+        text-transform: none;
+        transition: color 0.15s ease-in-out;
+    }
+    .mvc-nav-link:hover,
+    .mvc-nav-link:focus {
+        color: rgba(0, 0, 0, 0.7);
+        text-decoration: none;
+    }
+    .mvc-nav-link.active {
+        font-weight: 600;
+        color: #000000;
+    }
+    @@media (max-width: 575.98px) {
+        .mvc-navbar-toggler {
+            display: inline-block;
+        }
+        .mvc-navbar-collapse {
+            display: none;
+            flex-basis: 100%;
+            flex-grow: 1;
+        }
+        .mvc-navbar-collapse.show {
+            display: block;
+        }
+        .mvc-navbar-nav {
+            flex-direction: column;
+            padding-top: 8px;
+        }
+    }
+</style>
+<header class="mvc-header">
+    <nav class="mvc-navbar">
+        <div class="mvc-navbar-inner">
+            <a class="mvc-navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MVC_Project</a>
+            <button class="mvc-navbar-toggler" type="button" aria-controls="mvcNavbarCollapse" aria-expanded="false" aria-label="Toggle navigation"
+                    onclick="var el=document.getElementById('mvcNavbarCollapse');var open=el.classList.toggle('show');this.setAttribute('aria-expanded',open);">
+                <span class="mvc-navbar-toggler-icon"></span>
+            </button>
+            <div id="mvcNavbarCollapse" class="mvc-navbar-collapse">
+                <ul class="mvc-navbar-nav">
+                    <li class="mvc-nav-item">
+                        <a class="mvc-nav-link @(isHome ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="mvc-nav-item">
+                        <a class="mvc-nav-link @(isTori ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Tori">Tori</a>
+                    </li>
+                    <li class="mvc-nav-item">
+                        <a class="mvc-nav-link @(isGeane ? "active" : "")" asp-area="" asp-controller="About" asp-action="Index">Geane</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

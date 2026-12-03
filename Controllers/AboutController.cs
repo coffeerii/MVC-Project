@@ -3,9 +3,11 @@ using PortfolioApp.Data;
 
 namespace PortfolioApp.Controllers;
 
-// Page: About  (URL: /About)
+// Page: About  (URL: /about-geane)
 public class AboutController : Controller
 {
+    [HttpGet("about-geane")]
+    [HttpGet("About", Order = 2)]
     public IActionResult Index()
     {
         var profile = ProfileData.Get();

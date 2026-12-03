@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta name="description"
           content="Discover my professional portfolio—highlighting innovative projects and exceptional designs that capture the essence of my creative expertise."/>
@@ -20,7 +20,6 @@
     ================================================== -->
     <link rel="stylesheet" href="~/css/vendor.css">
     <link rel="stylesheet" href="~/css/styles.css">
-    <link href="~/css/site.css" rel="stylesheet" />
 
 
 <link rel="apple-touch-icon" sizes="180x180" href="~/apple-touch-icon.png">
@@ -34,6 +33,7 @@
     
 </head>
 <body id="top">
+    <partial name="_MvcNavbar" />
 
     <!-- preloader
     ================================================== -->
@@ -54,7 +54,7 @@
             <div class="s-header__block">
                 <div class="s-header__branding">
                     <p class="site-title">
-                        <a id="redirectLink" title="Home Navigation" asp-controller="Home" asp-action="Index" rel="home">Tori.</a>
+                        <a id="redirectLink" title="Home Navigation" asp-controller="Home" asp-action="Tori" rel="home">Tori.</a>
                     </p>
                 </div>
 
@@ -69,7 +69,6 @@
                         <li><a href="#about" title="About Navigation" class="smoothscroll">About</a></li>
                         <li><a href="#works" title="Works Navigation" class="smoothscroll">Works</a></li>
                         <li><a href="#colophon" title="Contact Navigation" class="smoothscroll">Contact</a></li>
-                        <li><a asp-controller="About" asp-action="Index">Geane's Portfolio</a></li>
                     </ul>
                 </nav> <!-- end s-header__nav -->
 
@@ -220,7 +219,6 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <script src="~/js/plugins.js"></script>
     <script src="~/js/main.js"></script>

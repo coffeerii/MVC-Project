@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MVC_Project</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            line-height: 1.5;
+        }
+        .home-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 20px;
+        }
+        .home-hero {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .home-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+        .home-hero p {
+            font-size: 1.125rem;
+            color: #6c757d;
+            margin: 0 auto;
+            max-width: 600px;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .portfolio-card {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+        .portfolio-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.5rem;
+        }
+        .portfolio-card .role {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin: 0 0 16px;
+        }
+        .portfolio-card .desc {
+            margin: 0 0 24px;
+            color: #495057;
+        }
+        .portfolio-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            background-color: #212529;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            text-align: center;
+            transition: background-color 0.15s ease;
+        }
+        .portfolio-btn:hover {
+            background-color: #343a40;
+            color: #ffffff;
+        }
+        .home-footer {
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+            padding: 24px 16px;
+            border-top: 1px solid #dee2e6;
+            margin-top: 48px;
+        }
+    </style>
+</head>
+<body>
+    <partial name="_MvcNavbar" />
+
+    <main class="home-container">
+        @RenderBody()
+    </main>
+
+    <footer class="home-footer">
+        &copy; @DateTime.Now.Year - MVC_Project
+    </footer>
+</body>
+</html>
