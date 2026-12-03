@@ -1,5 +1,6 @@
 @model ContactModel
 @{
+    Layout = "_GeaneLayout";
     ViewData["Title"] = $"Contact - {ViewData["FullName"]}";
     string Url(string s) => s.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? s : "https://" + s;
 }

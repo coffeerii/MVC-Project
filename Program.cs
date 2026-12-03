@@ -4,5 +4,11 @@ builder.Services.AddControllersWithViews();
 var app = builder.Build();
 app.UseStaticFiles();
 app.UseRouting();
-app.MapControllerRoute(name: "default", pattern: "{controller=About}/{action=Index}/{id?}");
+
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
 app.Run();
