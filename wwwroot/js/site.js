@@ -1,4 +1,4 @@
-﻿jQuery.noConflict();
+jQuery.noConflict();
 $(document).ready(function () {
     var holdTimer; // Variable to hold the timer
 
@@ -15,3 +15,17 @@ $(document).ready(function () {
     });
 });
 
+// Dark / light switch (remembered between pages)
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+  function sync() { toggle.setAttribute("aria-checked", root.getAttribute("data-theme") === "dark"); }
+  sync();
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) { }
+    sync();
+  });
+})();
